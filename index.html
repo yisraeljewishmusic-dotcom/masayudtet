@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סוד אבן הכתר | הרפתקת לימוד לכיתה ו׳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0b1030;--bg2:#1d1550;--gold:#ffcf5a;--gold2:#e09b1b;--gem:#4ee6ff;--pink:#ff6fb5;--green:#22c77a;--red:#ff5d6c;--blue:#4d8dff;--text:#fff8e8;--muted:#c9cdea}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;color:var(--text);font-family:Rubik,Arial,sans-serif;background:radial-gradient(ellipse at 75% 0%,#3d2b80 0%,var(--bg2) 38%,var(--bg1) 78%) fixed;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+.shoot{position:absolute;width:120px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:shoot 9s linear infinite}
+@keyframes shoot{0%,88%{opacity:0;transform:translate(0,0) rotate(-20deg)}90%{opacity:1}100%{opacity:0;transform:translate(-420px,160px) rotate(-20deg)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+header,main,footer{position:relative;z-index:1}
+
+/* header */
+header{display:flex;align-items:center;gap:10px;padding:10px 4vw;flex-wrap:wrap;border-bottom:2px dashed #ffffff1f}
+.logo{font-family:'Secular One',Rubik,Arial;font-size:clamp(18px,2.2vw,24px);color:var(--gold);display:flex;align-items:center;gap:8px;text-shadow:0 2px 0 #0006}
+.spacer{flex:1}
+.pill{background:#ffffff14;border:2px solid #ffffff26;border-radius:999px;padding:7px 14px;font-weight:800;display:flex;align-items:center;gap:6px;font-size:16px;transition:.25s}
+.pill.a{border-color:var(--blue)}.pill.b{border-color:var(--gold)}
+.pill.turn{transform:scale(1.08);box-shadow:0 0 18px currentColor}
+.pill.a.turn{color:#9cc0ff}.pill.b.turn{color:var(--gold)}
+#crownMini{display:flex;align-items:center;gap:6px;font-weight:800;transition:transform .3s}
+#crownMini.bump{transform:scale(1.25) rotate(-6deg)}
+.iconbtn{background:#ffffff14;border:2px solid #ffffff26;color:#fff;border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.iconbtn:hover{background:#ffffff26}
+
+/* buttons */
+.btn{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:16px;padding:14px 24px;font-size:clamp(17px,1.8vw,22px);color:#1a1240;background:var(--gold);box-shadow:0 6px 0 var(--gold2),0 10px 20px #0005;transition:transform .1s,box-shadow .1s,filter .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--gold2)}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:0 6px 0 #2a5bc0,0 10px 20px #0005}
+.btn.green{background:var(--green);color:#fff;box-shadow:0 6px 0 #138a52,0 10px 20px #0005}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 6px 0 #c23f82,0 10px 20px #0005}
+.btn.ghost{background:#ffffff18;color:#fff;box-shadow:0 5px 0 #ffffff12;border:2px solid #ffffff30}
+.btn.mini{padding:8px 14px;font-size:16px;border-radius:12px;margin:4px}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--gem);outline-offset:3px}
+
+/* stage */
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:22px 4vw 120px}
+.card{width:100%;max-width:1150px;background:linear-gradient(160deg,#ffffff14,#ffffff06);border:2px solid #ffffff22;border-radius:30px;padding:clamp(20px,3.5vw,44px);box-shadow:0 20px 60px #0007;backdrop-filter:blur(4px)}
+.fade{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:#ffcf5a22;color:var(--gold);border:1px solid #ffcf5a55;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+h1{font-family:'Secular One',Rubik,Arial;font-weight:400;font-size:clamp(30px,4.4vw,56px);margin:12px 0 14px;color:var(--gold);line-height:1.2;text-shadow:0 3px 0 #0005}
+h1.big{font-size:clamp(44px,7vw,90px);background:linear-gradient(180deg,#fff1b8,#ffb703);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 0 #0006)}
+p{font-size:clamp(19px,2.3vw,29px);line-height:1.65;margin:10px 0}
+.small{font-size:16px;color:var(--muted)}
+.quote{position:relative;margin:18px 0 6px;padding:18px 58px 18px 22px;background:linear-gradient(135deg,#fff3d1,#ffe2a1);color:#3a2606;border-radius:18px;font-size:clamp(20px,2.5vw,32px);line-height:1.5;font-weight:600;box-shadow:0 6px 0 #c9962f}
+.quote:before{content:"📜";position:absolute;right:16px;top:14px;font-size:28px}
+.quote.answer:before{content:"💡"}
+
+.learn{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:clamp(18px,3vw,40px);align-items:center}
+.art svg{width:100%;height:auto;filter:drop-shadow(0 10px 20px #0008)}
+
+
+/* title */
+.hero{text-align:center}
+.hero .art{width:min(230px,55%);margin:0 auto}
+.modes{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:22px 0 8px}
+
+/* quiz */
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.turnb{border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px;animation:wig 1.6s ease-in-out infinite}
+.turnb.a{background:var(--blue);color:#fff}.turnb.b{background:var(--gold);color:#1a1240}
+@keyframes wig{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg) scale(1.05)}}
+h1.q{color:#fff;font-size:clamp(26px,3.6vw,46px)}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.opt{font:inherit;font-weight:600;cursor:pointer;text-align:right;display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 18px;border:0;border-radius:20px;color:#fff;font-size:clamp(17px,2vw,24px);transition:transform .15s,opacity .3s,filter .2s;position:relative}
+.opt:hover:not(:disabled){transform:translateY(-4px) scale(1.02);filter:brightness(1.1)}
+.opt.o0{background:#e84a6a;box-shadow:0 6px 0 #a82944}.opt.o1{background:#3b82f6;box-shadow:0 6px 0 #2158b8}
+.opt.o2{background:#f5a623;box-shadow:0 6px 0 #b8760c}.opt.o3{background:#22b07d;box-shadow:0 6px 0 #127a54}
+.opt .let{flex:none;width:44px;height:44px;border-radius:50%;background:#ffffffe0;color:#1a1240;display:grid;place-items:center;font-weight:800;font-size:22px}
+.opt .mark{margin-inline-start:auto;font-size:30px}
+.opt:disabled{cursor:default}
+.opt.correct{background:var(--green)!important;box-shadow:0 0 0 5px #fff,0 0 30px var(--green)!important;transform:scale(1.03)}
+.opt.wrong{background:var(--red)!important}
+.opt.dim{opacity:.35}
+.feedback{font-size:clamp(19px,2.2vw,26px);line-height:1.5;min-height:36px;margin:6px 0 10px;font-weight:600}
+.feedback.good{color:#7dffb8}.feedback.bad{color:#ffb3ba}
+.refs{margin-top:10px;font-size:17px;color:var(--muted)}
+.thinkbox{display:inline-block;background:#ffffff14;border:2px dashed #ffffff40;border-radius:16px;padding:12px 18px;font-size:clamp(17px,2vw,22px);margin:6px 0 20px}
+.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+
+/* grind */
+.grind{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:clamp(18px,3vw,40px);align-items:center}
+#grindbox{cursor:pointer;border-radius:24px;background:radial-gradient(circle,#4ee6ff22,transparent 70%);padding:6px;border:0;width:100%;font:inherit}
+#grindbox.hit svg{animation:hit .25s}
+@keyframes hit{0%{transform:scale(1)}40%{transform:scale(.88) rotate(-4deg)}100%{transform:scale(1)}}
+.drip{animation:drip 1.4s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:1}80%{transform:translateY(70px);opacity:1}100%{transform:translateY(80px);opacity:0}}
+.sparkles circle{animation:tw 1.4s infinite}
+.gmsg{font-size:clamp(18px,2vw,24px);font-weight:800;color:var(--gem);margin:4px 0 8px}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,40px);margin:16px 0}
+.match h3{margin:0 0 10px;font-size:24px;color:var(--gold);text-align:center}
+.mcard{display:block;width:100%;font:inherit;font-weight:600;font-size:clamp(17px,2vw,23px);text-align:center;padding:16px 14px;margin:0 0 12px;border-radius:18px;border:3px solid #ffffff40;background:#ffffff14;color:#fff;cursor:pointer;transition:.2s}
+.mcard:hover:not(:disabled){background:#ffffff26;transform:scale(1.02)}
+.mcard.sel{border-color:var(--gem);background:#4ee6ff33;box-shadow:0 0 20px #4ee6ff88;transform:scale(1.04)}
+.mcard.done{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 35%,transparent);cursor:default}
+
+/* end */
+.endwrap{text-align:center}
+.bigcrown{width:min(340px,80%);margin:0 auto}
+.bigcrown .gon{animation:gpop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes gpop{from{transform:scale(0)}to{transform:scale(1)}}
+.stars{font-size:clamp(40px,6vw,64px);letter-spacing:8px;margin:6px 0}
+.stars span{display:inline-block;animation:gpop .6s both}
+.scorebox{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.scorebox .pill{font-size:20px;padding:10px 18px}
+
+/* art animation helpers */
+.float{animation:float 3s ease-in-out infinite}.d2{animation-delay:-1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.tilt{animation:tilt 3s ease-in-out infinite;transform-origin:110px 45px}
+@keyframes tilt{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.rays{animation:spin 24s linear infinite;transform-origin:120px 110px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glint{animation:glint 2s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:1}50%{opacity:.55}}
+.grow{transform-origin:center bottom;transform-box:fill-box;animation:grow 2.4s ease-in-out infinite}
+@keyframes grow{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.bounce{animation:bnc 1.2s ease-in-out infinite}
+@keyframes bnc{0%,100%{transform:translateY(6px)}50%{transform:translateY(-8px)}}
+.beat{transform-origin:center;transform-box:fill-box;animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}}
+.search{animation:srch 3s ease-in-out infinite}
+@keyframes srch{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,25px)}}
+.wob{transform-origin:center;transform-box:fill-box;animation:wob 2.2s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.06)}}
+.lamp{transform-origin:center;transform-box:fill-box;animation:lamp 3s ease-in-out infinite}
+@keyframes lamp{0%,100%{transform:scale(.6);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+
+/* mascot */
+#mascot{position:fixed;left:18px;bottom:86px;z-index:20;display:flex;align-items:flex-end;gap:8px;direction:ltr;pointer-events:none}
+#mascot svg{width:84px;height:92px;pointer-events:auto;cursor:pointer;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 6px 10px #0008)}
+#mascot.happy svg{animation:jump .6s ease 2}
+#mascot.sad svg{animation:sad .8s ease}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-30px) rotate(-10deg)}}
+@keyframes sad{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg) translateY(6px)}}
+#bubble{direction:rtl;max-width:260px;background:#fff;color:#1a1240;font-weight:600;font-size:16px;line-height:1.4;padding:10px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 8px 20px #0006;margin-bottom:50px;transition:opacity .3s,transform .3s;pointer-events:auto}
+#bubble.hide{opacity:0;transform:scale(.8)}
+.eyes{animation:blink 4s infinite;transform-origin:50px 48px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+
+/* footer */
+footer{position:fixed;bottom:0;left:0;right:0;z-index:15;display:flex;align-items:center;gap:12px;padding:10px 4vw;background:#0b1030e6;border-top:2px solid #ffffff1a;backdrop-filter:blur(6px)}
+.dots{flex:1;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#ffffff40;transition:.2s}
+.dot.q{background:#ffcf5a70}.dot.g{background:#ff6fb580}
+.dot.ok{background:var(--green)}.dot.no{background:var(--red)}
+.dot.cur{transform:scale(1.6);box-shadow:0 0 0 3px #fff}
+#counter{display:none;font-weight:800}
+#backQ{position:fixed;right:18px;bottom:90px;z-index:20}
+.flygem{position:fixed;z-index:60;font-size:44px;transform:translate(-50%,-50%) scale(1.4);transition:left .85s cubic-bezier(.5,-.3,.3,1),top .85s cubic-bezier(.5,-.3,.3,1),transform .85s;pointer-events:none}
+
+@media(max-width:760px){
+  .learn,.grind{grid-template-columns:1fr}
+  .learn .art,.grind .art{max-width:210px;margin:0 auto}
+  .options,.match{grid-template-columns:1fr}
+  .dots{display:none}#counter{display:block;flex:1;text-align:center}
+  #mascot{bottom:76px;left:6px}#mascot svg{width:60px;height:66px}#bubble{max-width:170px;font-size:14px;margin-bottom:36px}
+  .logo span.full{display:none}
+  main{padding-bottom:150px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#e09b1b"/></linearGradient>
+<linearGradient id="gemg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8fdff"/><stop offset=".5" stop-color="#4ee6ff"/><stop offset="1" stop-color="#3b6cff"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowW"><stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#ffe9a3" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>
+<linearGradient id="qg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ad0"/><stop offset="1" stop-color="#7b5cff"/></linearGradient>
+</defs></svg>
+
+<div id="sky"></div>
+<canvas id="confetti"></canvas>
+
+<header>
+  <div class="logo">👑 <span>סוד אבן הכתר</span><span class="full"> • הרפתקת חסידות</span></div>
+  <div class="spacer"></div>
+  <div id="scores"></div>
+  <div id="crownMini" title="אבנים יקרות בכתר"></div>
+  <button class="iconbtn" id="mute" aria-label="השתקה">🔊</button>
+  <button class="iconbtn" id="full" aria-label="מסך מלא">⛶</button>
+</header>
+
+<main><div id="stage" aria-live="polite" style="width:100%;display:flex;justify-content:center"></div></main>
+
+<button id="backQ" class="btn pink" hidden>🔙 חזרה לשאלה</button>
+
+<div id="mascot">
+  <svg viewBox="0 0 100 110" id="mascotSvg" aria-label="יהלומי"><g>
+    <polygon points="50,5 92,40 50,102 8,40" fill="url(#gemg)" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="50,5 68,40 50,102 32,40" fill="#ffffff35"/>
+    <path d="M8 40 H92" stroke="#ffffffaa" stroke-width="2"/>
+    <g class="eyes"><ellipse cx="37" cy="52" rx="6" ry="8" fill="#0b1030"/><ellipse cx="63" cy="52" rx="6" ry="8" fill="#0b1030"/><circle cx="39" cy="49" r="2.2" fill="#fff"/><circle cx="65" cy="49" r="2.2" fill="#fff"/></g>
+    <path id="mouth" d="M40 67 Q50 77 60 67" stroke="#0b1030" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="26" cy="63" r="5" fill="#ff6fb5" opacity=".7"/><circle cx="74" cy="63" r="5" fill="#ff6fb5" opacity=".7"/>
+  </g></svg>
+  <div id="bubble"></div>
+</div>
+
+<footer>
+  <button class="btn ghost" id="prev">→ הקודם</button>
+  <div class="dots" id="dots"></div>
+  <span id="counter"></span>
+  <button class="btn" id="next">הבא ←</button>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+
+/* ---------- content ---------- */
+const S=[
+ {type:'title',id:'title',tip:'שלום! אני יהלומי 💎 בואו נגלה יחד את סוד אבן הכתר!'},
+ {type:'learn',id:'visit',t:'ביקור במאסר',art:'bars',body:'כאשר רבינו הזקן היה במאסר, באו לבקרו רבותיו מעולם האמת: הבעל שם טוב והרב המגיד. רבינו הזקן שאל מדוע הוא במאסר ומה תובעים ממנו.',tip:'שימו לב מי באו לבקר! 👀'},
+ {type:'learn',id:'kitrug',t:'הקטרוג על רבינו הזקן',art:'scale',body:'קטרוג הוא טענה נגד אדם או מעשה. רבותיו הסבירו שהמאסר בגשמיות נבע מקטרוג למעלה על כך שרבינו הזקן אמר דברי חסידות רבים ובגילוי. הוא שאל אם עליו להפסיק לומר חסידות לאחר שחרורו.',tip:'קטרוג = טענה נגד מישהו ⚖️'},
+ {type:'learn',id:'horaa',t:'הוראת רבותיו',art:'up',quote:'כיון שהתחלת אל תפסיק, ואדרבה, לכשתצא תאמר יותר.',body:'המילה ״ואדרבה״ פירושה להפך: לא רק להמשיך לומר חסידות, אלא להוסיף ולומר יותר.',tip:'לא רק להמשיך — יותר! ⬆️'},
+ {type:'learn',id:'first',t:'הקטרוג הראשון',art:'scroll',body:'כבר בימי הרב המגיד נמצא כתב של חסידות במקום בלתי ראוי. בעקבות זאת התעורר קטרוג למעלה על הרב המגיד, בגלל פרסום סודות התורה. רבינו הזקן ביטל את הקטרוג באמצעות משל.',tip:'עכשיו מגיע משל — סיפור שמסביר רעיון 📜'},
+ {type:'learn',id:'mashal',t:'משל בן המלך',art:'prince',body:'בן המלך חלה במחלה מסוכנת. התרופה היחידה שנמצאה הייתה לשחוק את האבן היקרה שבכתר המלך, לערבב אותה במים ולשפוך מהתערובת בין שפתיו של בן המלך.',quote:'בתקווה שאפילו טיפה אחת תיכנס לפיו ותציל את חייו.',tip:'מה הייתם עושים במקום המלך? 🤔'},
+ {type:'grind',id:'why',t:'מדוע משתמשים באבן היקרה?',body:'כל יוקרת הכתר תלויה באבן היקרה. למרות זאת, אפילו הסיכוי שטיפה אחת תציל את בן המלך מצדיק את שחיקת האבן. הצלת חיי הבן חשובה יותר משמירת האבן בכתר.',tip:'עזרו לרופא! הקישו על האבן כדי לשחוק אותה 💪'},
+ {type:'learn',id:'nimshal',t:'הנמשל',art:'map',body:'בן המלך הוא עם ישראל. האבן היקרה שבכתר היא סודות התורה. שחיקת האבן היא פרסום והפצת החסידות. הצלת בן המלך היא הצלת חייו הרוחניים של עם ישראל.',quote:'הפצת החסידות היא עניין של פיקוח נפש רוחני.',tip:'בשקופית הבאה מחכה משחק התאמה! 🧩'},
+ {type:'match',id:'match',t:'משחק התאמה: משל ונמשל',tip:'בחרו פריט מהמשל, ואז את הנמשל שלו 🧩'},
+ {type:'learn',id:'dorot',t:'ירידת הדורות וקל וחומר',art:'stairs',body:'השיחה מסבירה שבדור מאוחר יותר המצב הרוחני של עם ישראל ירד עוד יותר. אם הפצת החסידות הייתה הכרחית בימי המגיד, קל וחומר שהיא הכרחית בדור מאוחר יותר. ככל שהמצב הרוחני קשה יותר, הצורך בחסידות גדל.',tip:'המדרגות יורדות — והאור צריך לגדול 💡'},
+ {type:'learn',id:'kushya',t:'הקושיה המרכזית',art:'question',body:'רבינו הזקן עצמו כבר ביטל את הקטרוג בימי המגיד והסביר שהפצת החסידות היא פיקוח נפש. לכן מפתיע שבימיו התעורר שוב קטרוג על הפצת החסידות, ואף התעורר אצלו ספק אם להמשיך לומר חסידות.',quote:'מדוע חזר הקטרוג למרות שהצורך בחסידות גדל? הקטע שלמדנו מציג את הקושיה בלבד.',tip:'קושיה טובה היא חצי תשובה! ❓'},
+ {type:'quizIntro',id:'quiz',t:'מסע החידון!',tip:'כל תשובה נכונה = אבן יקרה לכתר 💎'},
+ {type:'mc',t:'שאלה 1 מתוך 10',q:'מי באו לבקר את רבינו הזקן במאסר?',o:['הרב המגיד בלבד','הבעל שם טוב והרב המגיד','בן המלך והרב המגיד','הבעל שם טוב בלבד'],a:1,e:'הבעל שם טוב והרב המגיד באו לבקרו מעולם האמת.',refs:['visit']},
+ {type:'mc',t:'שאלה 2 מתוך 10',q:'מהו הקשר בין הקטרוג למעלה לבין המאסר בגשמיות?',o:['המאסר נבע מהקטרוג על גילוי החסידות','הקטרוג נבע משחיקת האבן','לא היה קשר ביניהם','המאסר נבע ממציאת הכתר'],a:0,e:'המאסר בגשמיות נבע מקטרוג למעלה על גילוי החסידות.',refs:['kitrug']},
+ {type:'mc',t:'שאלה 3 מתוך 10',q:'מה מוסיפה המילה ״ואדרבה״ להוראת רבותיו?',o:['להפסיק לומר חסידות','להמשיך בלי להוסיף','לא רק להמשיך אלא לומר יותר','להמתין עד שיימצא כתב החסידות'],a:2,e:'ואדרבה פירושה להפך: להוסיף ולומר יותר.',refs:['horaa']},
+ {type:'mc',t:'שאלה 4 מתוך 10',q:'מה גרם לקטרוג בימי הרב המגיד?',o:['מחלת בן המלך','מאסרו של רבינו הזקן','ירידת הדורות','כתב חסידות שנמצא במקום בלתי ראוי'],a:3,e:'כתב חסידות נמצא במקום בלתי ראוי.',refs:['first']},
+ {type:'mc',t:'שאלה 5 מתוך 10',q:'מדוע היה כדאי לשחוק את האבן אף שלא היה ברור שטיפה תיכנס לפיו של בן המלך?',o:['האבן לא הייתה יקרה','אפילו הסיכוי להצלת חייו הצדיק זאת','כל טיפה בוודאות הצילה אותו','לא היה צורך בתרופה'],a:1,e:'הצלת חיי הבן חשובה משמירת האבן בכתר.',refs:['why','mashal']},
+ {type:'mc',t:'שאלה 6 מתוך 10',q:'איזה צמד מתאים למשל ולנמשל?',o:['בן המלך — עם ישראל; האבן — סודות התורה','בן המלך — סודות התורה; האבן — עם ישראל','בן המלך — הרב המגיד; האבן — המאסר','בן המלך — רבינו הזקן; האבן — הקטרוג'],a:0,e:'בן המלך הוא עם ישראל והאבן היא סודות התורה.',refs:['nimshal']},
+ {type:'mc',t:'שאלה 7 מתוך 10',q:'מהו הקל וחומר שמופיע בשיחה?',o:['ככל שהמצב הרוחני יורד, הצורך בחסידות קטן','הצורך בחסידות אינו משתנה','אם החסידות הייתה הכרחית בעבר, היא הכרחית עוד יותר לאחר ירידת הדורות','ירידת הדורות מבטלת את הקטרוג'],a:2,e:'ככל שהמצב הרוחני קשה יותר, הצורך בחסידות גדל.',refs:['dorot']},
+ {type:'mc',t:'שאלה 8 מתוך 10',q:'מדוע הקטרוג השני מעורר קושיה מיוחדת?',o:['רבינו הזקן לא הכיר את הקטרוג הראשון','רבותיו הורו לו להפסיק','הפצת החסידות כבר לא הייתה הכרחית','רבינו הזקן כבר ביטל קטרוג דומה והצורך בחסידות גדל'],a:3,e:'רבינו הזקן כבר הסביר שהפצת החסידות היא פיקוח נפש רוחני, ולמרות זאת חזר הקטרוג.',refs:['kushya','dorot']},
+ {type:'open',t:'שאלה 9 מתוך 10 • תשובה פתוחה',body:'הסבירו את הקשר בין שחיקת האבן היקרה לבין הפצת החסידות. השתמשו במילים ״פיקוח נפש רוחני״.',hint:'שחיקת האבן נועדה להציל את בן המלך, כשם שהפצת החסידות נועדה להציל את חייו הרוחניים של עם ישראל. לכן היא עניין של פיקוח נפש רוחני.',refs:['nimshal'],tip:'חשבו קודם לבד — ואז חשפו 🧠'},
+ {type:'open',t:'שאלה 10 מתוך 10 • אתגר מסכם',body:'הסבירו בשני משפטים מדוע ירידת הדורות מחזקת את הקושיה על הקטרוג השני.',hint:'אם הפצת החסידות הייתה הכרחית בימי המגיד, הרי לאחר ירידת הדורות היא הכרחית עוד יותר. לכן מפתיע שהקטרוג חזר ורבינו הזקן הסתפק אם להמשיך.',refs:['kushya','dorot'],tip:'שאלת האלופים! 🏆'},
+ {type:'end',id:'end',tip:'איזה מסע! אתם אלופים 👑'}
+];
+const QI=S.map((s,i)=>s.type==='mc'||s.type==='open'?i:-1).filter(i=>i>=0);
+const PAIRS=[['👑','בן המלך','עם ישראל'],['💎','האבן היקרה שבכתר','סודות התורה'],['🔨','שחיקת האבן','פרסום והפצת החסידות'],['❤️','הצלת בן המלך','הצלת חייו הרוחניים של עם ישראל']];
+const RORDER=[2,0,3,1],PCOL=['#ff6fb5','#4ee6ff','#ffcf5a','#22c77a'];
+
+/* ---------- state ---------- */
+let n=0,lastN=-1,mode='class',answers={},revealed={},openDone={},grindLevel=0,grindDone=false,matched=[],matchDone=false,pick=null,returnTo=null,muted=false;
+const idx=id=>S.findIndex(s=>s.id===id);
+const teamOf=i=>QI.indexOf(i)%2===0?'a':'b';
+const teamName=t=>t==='a'?'קבוצת התכלת':'קבוצת הזהב';
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function calc(){const r={a:0,b:0,cls:0,gems:0};QI.forEach(i=>{const s=S[i];let ok=false;if(s.type==='mc'&&answers[i]===s.a){ok=true;r.gems++}if(s.type==='open'&&openDone[i])ok=true;if(ok){r.cls+=10;r[teamOf(i)]+=10}});r.cls+=(grindDone?5:0)+(matchDone?20:0);return r}
+
+/* ---------- art ---------- */
+const ART={
+title:`<svg viewBox="0 0 240 210" aria-hidden="true"><g class="rays">${[...Array(12)].map((_,i)=>`<rect x="117" y="0" width="6" height="40" rx="3" fill="#ffcf5a" opacity=".35" transform="rotate(${i*30} 120 110)"/>`).join('')}</g><circle cx="120" cy="110" r="95" fill="url(#glow)"/><path d="M40 80 L78 117 L120 45 L162 117 L200 80 L182 165 H58Z" fill="url(#gold)" stroke="#fff3c4" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="80" r="10" fill="#ffe9a3"/><circle cx="120" cy="45" r="11" fill="#ffe9a3"/><circle cx="200" cy="80" r="10" fill="#ffe9a3"/><path class="glint" d="M120 95 L142 124 L120 154 L98 124Z" fill="url(#gemg)" stroke="#fff" stroke-width="3"/><circle cx="78" cy="140" r="8" fill="#ff6fb5" stroke="#fff" stroke-width="2"/><circle cx="162" cy="140" r="8" fill="#22c77a" stroke="#fff" stroke-width="2"/><rect x="54" y="163" width="132" height="18" rx="9" fill="url(#gold)" stroke="#fff3c4" stroke-width="3"/></svg>`,
+bars:`<svg viewBox="0 0 220 180" aria-hidden="true"><rect x="10" y="10" width="200" height="160" rx="20" fill="#16204d" stroke="#8d9bd6" stroke-width="7"/><circle cx="185" cy="38" r="12" fill="#fff3c4"/><circle cx="190" cy="34" r="10" fill="#16204d"/><g class="float"><circle cx="78" cy="88" r="34" fill="url(#glowW)"/><circle cx="78" cy="88" r="11" fill="#fffbe6"/></g><g class="float d2"><circle cx="142" cy="80" r="34" fill="url(#glowW)"/><circle cx="142" cy="80" r="11" fill="#fffbe6"/></g>${[50,90,130,170].map(x=>`<rect x="${x-5}" y="12" width="10" height="156" rx="5" fill="#c9d1f0"/>`).join('')}<rect x="12" y="120" width="196" height="9" rx="4" fill="#c9d1f0"/></svg>`,
+scale:`<svg viewBox="0 0 220 180" aria-hidden="true"><rect x="104" y="42" width="12" height="110" rx="5" fill="url(#gold)"/><rect x="66" y="148" width="88" height="16" rx="8" fill="url(#gold)"/><g class="tilt"><rect x="25" y="40" width="170" height="9" rx="4" fill="url(#gold)"/><path d="M40 48 L22 98 M40 48 L58 98 M180 48 L162 98 M180 48 L198 98" stroke="#ffe9a3" stroke-width="3"/><path d="M12 98 Q40 122 68 98Z" fill="url(#gold)"/><path d="M152 98 Q180 122 208 98Z" fill="url(#gold)"/><text x="40" y="92" font-size="26" text-anchor="middle">📜</text><text x="180" y="92" font-size="24" text-anchor="middle" fill="#ff5d6c" font-weight="800">?</text></g><circle cx="110" cy="42" r="10" fill="#ffe9a3"/></svg>`,
+up:`<svg viewBox="0 0 220 180" aria-hidden="true"><ellipse cx="80" cy="168" rx="70" ry="8" fill="#0006"/>${[['#ff6fb5',140],['#4ee6ff',116],['#ffcf5a',92],['#22c77a',68]].map(([c,y],i)=>`<rect class="${i>1?'grow':''}" style="animation-delay:${i*.3}s" x="${30+i*4}" y="${y}" width="${100-i*8}" height="22" rx="5" fill="${c}" stroke="#fff" stroke-width="3"/>`).join('')}<g class="bounce"><path d="M175 150 V60 H150 L185 15 L220 60 H195 V150Z" fill="url(#gold)" stroke="#fff3c4" stroke-width="4" stroke-linejoin="round" transform="translate(-10 0)"/></g><text x="80" y="50" text-anchor="middle" font-size="30" font-weight="800" fill="#ffcf5a">יותר!</text></svg>`,
+scroll:`<svg viewBox="0 0 220 180" aria-hidden="true"><ellipse cx="110" cy="155" rx="92" ry="12" fill="#0007"/><g transform="rotate(-8 110 105)"><rect x="45" y="62" width="130" height="86" rx="8" fill="#f6e7c1" stroke="#c9962f" stroke-width="4"/>${[80,96,112,128].map(y=>`<rect x="62" y="${y}" width="${96-(y%3)*10}" height="6" rx="3" fill="#b9935a"/>`).join('')}</g><g class="search"><circle cx="165" cy="60" r="26" fill="#bfefff40" stroke="#ffcf5a" stroke-width="7"/><line x1="184" y1="79" x2="210" y2="105" stroke="#ffcf5a" stroke-width="11" stroke-linecap="round"/></g></svg>`,
+prince:`<svg viewBox="0 0 220 180" aria-hidden="true"><g class="float"><path d="M140 40 L155 55 L170 28 L185 55 L200 40 L194 75 H146Z" fill="url(#gold)" stroke="#fff3c4" stroke-width="3" stroke-linejoin="round"/><path class="glint" d="M170 50 L178 61 L170 72 L162 61Z" fill="url(#gemg)" stroke="#fff" stroke-width="2"/></g><rect x="22" y="85" width="14" height="75" rx="5" fill="#8a5a2b"/><rect x="186" y="110" width="12" height="50" rx="5" fill="#8a5a2b"/><rect x="28" y="118" width="166" height="30" rx="10" fill="#6b4fd8"/><ellipse cx="62" cy="114" rx="26" ry="11" fill="#fff"/><circle cx="64" cy="100" r="17" fill="#ffd7b0"/><path d="M50 88 L56 94 L64 82 L72 94 L78 88 L75 98 H53Z" fill="url(#gold)"/><path d="M56 101 q4 3 8 0 M66 101 q4 3 8 0" stroke="#5a3a1a" stroke-width="2" fill="none"/><path d="M58 108 q6 -3 12 0" stroke="#a0522d" stroke-width="2" fill="none"/><path d="M78 108 Q130 96 192 112 L192 140 H78Z" fill="#ff6fb5" stroke="#fff" stroke-width="3"/><circle cx="48" cy="94" r="3" fill="#7fd0ff"/></svg>`,
+map:`<svg viewBox="0 0 220 180" aria-hidden="true"><path class="glint" d="M185 55 L205 82 L185 110 L165 82Z" fill="url(#gemg)" stroke="#fff" stroke-width="3"/><text x="185" y="140" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">סודות התורה</text><path d="M152 82 H128" stroke="#ffcf5a" stroke-width="6" stroke-linecap="round"/><path d="M134 72 L124 82 L134 92" stroke="#ffcf5a" stroke-width="6" fill="none" stroke-linecap="round"/><g class="drip"><path d="M110 50 C116 62 120 68 120 74 a10 10 0 0 1-20 0 C100 68 104 62 110 50Z" fill="url(#gemg)"/></g><text x="110" y="140" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">הפצה</text><path d="M92 82 H68" stroke="#ffcf5a" stroke-width="6" stroke-linecap="round"/><path d="M74 72 L64 82 L74 92" stroke="#ffcf5a" stroke-width="6" fill="none" stroke-linecap="round"/><path class="beat" d="M38 100 C10 80 18 55 38 68 C58 55 66 80 38 100Z" fill="#ff5d6c" stroke="#fff" stroke-width="3"/><text x="38" y="140" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">עם ישראל</text></svg>`,
+stairs:`<svg viewBox="0 0 220 180" aria-hidden="true"><path d="M210 30 H175 V60 H140 V90 H105 V120 H70 V150 H10" stroke="#8d9bd6" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M210 30 H175 V60 H140 V90 H105 V120 H70 V150 H10 V170 H210Z" fill="#ffffff10"/><g class="bounce"><path d="M190 75 V110 M178 98 L190 112 L202 98" stroke="#ff6fb5" stroke-width="6" fill="none" stroke-linecap="round"/></g><circle class="lamp" cx="40" cy="105" r="38" fill="url(#glowW)"/><circle cx="40" cy="105" r="13" fill="#fffbe6"/><rect x="34" y="118" width="12" height="10" rx="3" fill="#c9d1f0"/></svg>`,
+question:`<svg viewBox="0 0 220 180" aria-hidden="true"><circle cx="110" cy="90" r="80" fill="url(#glow)"/><text class="wob" x="110" y="150" text-anchor="middle" font-size="160" font-weight="800" fill="url(#qg)" stroke="#fff" stroke-width="4" font-family="Arial">?</text><text x="35" y="50" font-size="28" class="glint">✨</text><text x="175" y="160" font-size="24" class="glint">✨</text></svg>`,
+trophy:`<svg viewBox="0 0 220 180" aria-hidden="true"><circle cx="110" cy="80" r="80" fill="url(#glow)"/><g class="bounce"><path d="M65 25 H155 V60 C155 95 135 110 110 112 C85 110 65 95 65 60Z" fill="url(#gold)" stroke="#fff3c4" stroke-width="4"/><path d="M65 38 H40 C40 70 55 80 70 80 M155 38 H180 C180 70 165 80 150 80" stroke="#ffcf5a" stroke-width="8" fill="none"/><rect x="100" y="110" width="20" height="26" fill="url(#gold)"/><rect x="72" y="136" width="76" height="20" rx="6" fill="url(#gold)" stroke="#fff3c4" stroke-width="3"/><path class="glint" d="M110 42 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2Z" fill="#fff"/></g></svg>`
+};
+function crownSVG(c,big){const cols=['#4ee6ff','#ff6fb5','#22c77a','#b48cff'];const slots=[...Array(8)].map((_,i)=>{const x=30+i*20,on=i<c;return `<path class="${on?'gon':''}" style="animation-delay:${i*.15}s;transform-origin:${x}px 128px" d="M${x} 116 l8 12 l-8 12 l-8 -12Z" fill="${on?cols[i%4]:'#00000045'}" stroke="${on?'#fff':'#ffffff50'}" stroke-width="2"/>`}).join('');return `<svg viewBox="0 0 200 160" ${big?'':'width="64" height="52"'} aria-hidden="true"><path d="M12 55 L55 95 L100 25 L145 95 L188 55 L172 150 H28Z" fill="url(#gold)" stroke="#fff3c4" stroke-width="6" stroke-linejoin="round"/>${slots}<circle cx="12" cy="55" r="10" fill="#ffe9a3"/><circle cx="100" cy="25" r="11" fill="#ffe9a3"/><circle cx="188" cy="55" r="10" fill="#ffe9a3"/></svg>`}
+function grindSVG(l){
+ if(l>=6)return `<svg viewBox="0 0 220 190" aria-hidden="true"><g class="drip"><path d="M110 14 C118 28 124 36 124 44 a14 14 0 0 1-28 0 C96 36 102 28 110 14Z" fill="url(#gemg)" stroke="#fff" stroke-width="2"/></g><path d="M52 82 H168 L154 172 H66Z" fill="#ffffff22" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M58 112 H162 L154 172 H66Z" fill="url(#gemg)" opacity=".9"/><g class="sparkles">${[72,98,124,148].map((x,i)=>`<circle cx="${x}" cy="${128+(i%2)*22}" r="4" fill="#fff" style="animation-delay:${i*.3}s"/>`).join('')}</g><text x="110" y="70" text-anchor="middle" font-size="22">✨</text></svg>`;
+ const sc=1-l*.1;
+ const cracks=['M110 30 L118 62 L104 90','M140 58 L124 78 L132 104','M80 66 L96 82 L88 112','M112 112 L124 128 L110 145','M62 62 L80 68'].slice(0,l).map(d=>`<path d="${d}" stroke="#0b1030" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('');
+ const dust=Array.from({length:l*4},(_,i)=>`<circle cx="${55+((i*37)%110)}" cy="${168+((i*13)%16)}" r="${2+(i%3)}" fill="#9ff2ff"/>`).join('');
+ return `<svg viewBox="0 0 220 190" aria-hidden="true"><g transform="translate(110 90) scale(${sc}) translate(-110 -90)"><polygon points="110,18 168,62 110,162 52,62" fill="url(#gemg)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><polygon points="110,18 136,62 110,162 84,62" fill="#ffffff38"/><path d="M52 62 H168" stroke="#ffffffb0" stroke-width="3"/>${cracks}</g>${dust}</svg>`}
+
+/* ---------- sound ---------- */
+let AC;function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d=.15,t=0,type='sine',v=.12){if(muted)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(a.destination);o.start(s);o.stop(s+d+.05)}
+const sfx={click:()=>tone(700,.07,0,'triangle',.06),whoosh:()=>{tone(400,.08,0,'sine',.04);tone(600,.08,.04,'sine',.04)},correct:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,i*.08,'triangle')),wrong:()=>{tone(220,.22,0,'sawtooth',.05);tone(160,.32,.16,'sawtooth',.05)},gem:()=>[1319,1760,2093].forEach((f,i)=>tone(f,.3,i*.07,'sine',.08)),win:()=>[523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,.24,i*.12,'triangle')),tap:k=>tone(260+k*90,.09,0,'square',.05)};
+
+/* ---------- confetti ---------- */
+const cv=$('confetti'),cx=cv.getContext('2d');let parts=[],raf=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();
+function confetti(x=innerWidth/2,y=innerHeight/3,count=130){if(RM)return;const cols=['#ffcf5a','#4ee6ff','#ff6fb5','#22c77a','#ffffff','#b48cff'];for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,sp=3+Math.random()*9;parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-5,r:6+Math.random()*6,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.35,life:110+Math.random()*70})}if(!raf)loop()}
+function loop(){cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.life-->0&&p.y<innerHeight+30);for(const p of parts){p.vy+=.2;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=Math.min(1,p.life/40);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}raf=parts.length?requestAnimationFrame(loop):0}
+
+/* ---------- sky ---------- */
+(function(){const sky=$('sky');let h='';for(let i=0;i<70;i++){const s=1+Math.random()*2.5;h+=`<div class="star" style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${s}px;height:${s}px;animation-delay:${-Math.random()*3}s;animation-duration:${2+Math.random()*3}s"></div>`}h+=`<div class="shoot" style="top:12%;left:85%"></div><div class="shoot" style="top:30%;left:60%;animation-delay:4.5s"></div>`;sky.innerHTML=h})();
+
+/* ---------- mascot ---------- */
+let mtimer;
+function mascot(text,mood){const m=$('mascot'),b=$('bubble');b.textContent=text;b.classList.toggle('hide',!text);m.classList.remove('happy','sad');void m.offsetWidth;if(mood)m.classList.add(mood);$('mouth').setAttribute('d',mood==='sad'?'M40 73 Q50 64 60 73':'M40 67 Q50 77 60 67');clearTimeout(mtimer);if(mood==='sad')mtimer=setTimeout(()=>$('mouth').setAttribute('d','M40 67 Q50 77 60 67'),2200)}
+$('mascotSvg').onclick=()=>{$('bubble').classList.toggle('hide');sfx.click()};
+
+/* ---------- render helpers ---------- */
+function refLine(refs){return refs.map(id=>{const i=idx(id);return `<button class="btn ghost mini" data-go="${id}">↩ שקופית ${i+1}: ${S[i].t}</button>`}).join('')}
+function turnBadge(){return mode==='teams'?`<span class="turnb ${teamOf(n)}">${teamOf(n)==='a'?'🔵':'🟡'} תור ${teamName(teamOf(n))}</span>`:''}
+const Q=s=>s.quote?`<div class="quote">${s.quote}</div>`:'';
+
+function view(s){
+ switch(s.type){
+ case 'title':return `<div class="hero"><div class="art">${ART.title}</div><div class="tag">פתיחה • כיתה ו׳ • לימוד חסידות</div><h1 class="big">סוד אבן הכתר</h1><p>שני סיפורים על הפצת החסידות, משל בן המלך וקושיה אחת גדולה.</p><div class="modes"><button class="btn" data-mode="class">🎓 משחק כיתתי</button><button class="btn blue" data-mode="teams">⚔️ שתי קבוצות</button></div><p class="small">ניווט: חיצים במקלדת, רווח, או הכפתורים למטה</p></div>`;
+ case 'learn':return `<div class="learn"><div class="art">${ART[s.art]}</div><div><div class="tag">📖 מהלך השיחה • שקופית ${n+1}</div><h1>${s.t}</h1><p>${s.body}</p>${Q(s)}</div></div>`;
+ case 'grind':return `<div class="grind"><div class="art"><button id="grindbox" aria-label="הקישו כדי לשחוק את האבן">${grindSVG(grindLevel)}</button></div><div><div class="tag">🎮 פעילות • שקופית ${n+1}</div><h1>${s.t}</h1><div class="gmsg" id="grindMsg">${grindMsg()}</div><p>${s.body}</p></div></div>`;
+ case 'match':{const mb=(side,k,label)=>{const d=matched.includes(k),sel=pick&&pick.side===side&&pick.k===k;return `<button class="mcard ${d?'done':''} ${sel?'sel':''}" data-side="${side}" data-k="${k}" ${d?`style="--pc:${PCOL[k]}" disabled`:''}>${label}${d?' ✓':''}</button>`};
+   return `<div class="tag">🧩 משחק בונוס • 20 נקודות</div><h1>${s.t}</h1><p>בחרו פריט מהמשל, ואז את הנמשל המתאים לו.</p><div class="match"><div><h3>המשל 👑</h3>${PAIRS.map((p,k)=>mb('m',k,p[0]+' '+p[1])).join('')}</div><div><h3>הנמשל 📖</h3>${RORDER.map(k=>mb('n',k,PAIRS[k][2])).join('')}</div></div><div class="feedback ${matchDone?'good':''}">${matchDone?'🎉 מושלם! חיברתם את כל המשל לנמשל':`חיברתם ${matched.length} מתוך 4`}</div>`}
+ case 'quizIntro':return `<div class="learn"><div class="art">${ART.trophy}</div><div><div class="tag">🏆 כל התשובות נמצאות בשקופיות הלימוד</div><h1>${s.t}</h1><p>אספו 8 אבנים יקרות לכתר! קראו היטב, השוו בין הסיפורים וחברו בין המשל לנמשל.</p><p>תקועים? לחצו על <b>💡 רמז</b> וקפצו לשקופית שבה מסתתרת ההוכחה.</p>${mode==='teams'?`<div class="quote">⚔️ הקבוצות עונות לפי תור: 🔵 תכלת, 🟡 זהב, וחוזר חלילה.</div>`:''}</div></div>`;
+ case 'mc':{const ch=answers[n];return `<div class="qhead"><span class="tag">❓ ${s.t}</span>${turnBadge()}</div><h1 class="q">${s.q}</h1><div class="options">${s.o.map((o,i)=>{let c='';if(ch!==undefined)c=i===s.a?'correct':i===ch?'wrong':'dim';return `<button class="opt o${i} ${c}" data-i="${i}" ${ch!==undefined?'disabled':''}><span class="let">${'אבגד'[i]}</span><span>${o}</span>${c==='correct'?'<span class="mark">✓</span>':c==='wrong'?'<span class="mark">✗</span>':''}</button>`}).join('')}</div><div class="feedback ${ch===undefined?'':ch===s.a?'good':'bad'}">${ch!==undefined?(ch===s.a?'🎉 נכון! ':'🤏 לא בדיוק. ')+s.e:''}</div>${ch===undefined?`<button class="btn ghost mini" id="hintBtn">💡 רמז: איפה מסתתרת התשובה?</button><div id="hintBox" class="refs" hidden>${refLine(s.refs)}</div>`:`<div class="refs">מקור לתשובה: ${refLine(s.refs)}</div>`}`}
+ case 'open':return `<div class="qhead"><span class="tag">✍️ ${s.t}</span>${turnBadge()}</div><h1 class="q">${s.body}</h1><div class="thinkbox">🧠 חשבו לבד • 🗣️ ספרו לחבר • ✍️ כתבו במחברת</div><br>${!revealed[n]?`<button class="btn" id="reveal">✨ חשיפת תשובה אפשרית</button>`:`<div class="quote answer">${s.hint}</div>${openDone[n]?`<div class="feedback good">✅ הנקודות נוספו!</div>`:`<button class="btn green" id="award">✅ ענינו טוב! +10 ${mode==='teams'?'ל'+teamName(teamOf(n)):'לכיתה'}</button>`}<div class="refs">מקור לתשובה: ${refLine(s.refs)}</div>`}`;
+ case 'end':{const r=calc(),st=r.gems>=7?3:r.gems>=4?2:1;let win='';if(mode==='teams')win=r.a===r.b?'🤝 תיקו! שתי הקבוצות אלופות':`🏆 ${teamName(r.a>r.b?'a':'b')} ניצחה!`;
+   return `<div class="endwrap"><div class="tag">סיכום השיעור</div><h1 class="big">${r.gems>=6?'הכתר מלא באור!':'כל הכבוד על המסע!'}</h1><div class="bigcrown">${crownSVG(r.gems,true)}</div><div class="stars">${[0,1,2].map(i=>`<span style="animation-delay:${.4+i*.25}s">${i<st?'⭐':'☆'}</span>`).join('')}</div><p>סיימנו את החידון על שני הקטרוגים, משל בן המלך והקושיה המרכזית.</p><div class="scorebox"><span class="pill">💎 ניקוד בשאלות האמריקאיות: ${r.gems} מתוך 8</span>${mode==='teams'?`<span class="pill a">🔵 תכלת: ${r.a}</span><span class="pill b">🟡 זהב: ${r.b}</span>`:`<span class="pill">⭐ ניקוד כיתתי: ${r.cls}</span>`}</div>${win?`<h1>${win}</h1>`:''}<p class="small">מבוסס על קטע השיחה שסופק; הביאור שבהמשך לא נכלל.</p><button class="btn" id="restart">🔄 התחלה מחדש</button></div>`}
+ }
+}
+function grindMsg(){return grindLevel<6?`💪 הקישו על האבן! נשארו עוד ${6-grindLevel} הקשות`:'✨ האבן נשחקה ועורבבה במים — התרופה מוכנה! (+5)'}
+
+/* ---------- main render ---------- */
+function render(){
+ const s=S[n],fresh=n!==lastN;lastN=n;
+ $('stage').innerHTML=`<section class="card ${fresh?'fade':''}">${view(s)}</section>`;
+ bind(s);chrome();
+ if(fresh){mascot(s.tip||(s.type==='mc'?rnd(['אתם יכולים! 💪','קראו את כל האפשרויות 👀','חשבו רגע לפני שבוחרים 🤔']):''),'');scrollTo({top:0,behavior:'smooth'})}
+}
+function bind(s){
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;sfx.click();move(1)});
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{returnTo=n;n=idx(b.dataset.go);sfx.whoosh();render()});
+ document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>answer(+b.dataset.i,b));
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>matchTap(b));
+ if($('grindbox'))$('grindbox').onclick=grindTap;
+ if($('hintBtn'))$('hintBtn').onclick=()=>{$('hintBox').hidden=false;$('hintBtn').hidden=true;sfx.click();mascot('התשובה מסתתרת שם! קפצו וחזרו 🔍','')};
+ if($('reveal'))$('reveal').onclick=()=>{revealed[n]=true;sfx.whoosh();render()};
+ if($('award'))$('award').onclick=e=>{const r=e.target.getBoundingClientRect();openDone[n]=true;sfx.correct();confetti(r.left+r.width/2,r.top,90);render();mascot('תשובה מעולה! 🌟','happy')};
+ if($('restart'))$('restart').onclick=()=>{answers={};revealed={};openDone={};grindLevel=0;grindDone=false;matched=[];matchDone=false;pick=null;returnTo=null;n=0;sfx.click();render()};
+}
+function chrome(){
+ const r=calc(),s=S[n],onQ=s.type==='mc'||s.type==='open';
+ $('scores').innerHTML=mode==='teams'?`<div style="display:flex;gap:8px"><span class="pill a ${onQ&&teamOf(n)==='a'?'turn':''}">🔵 תכלת: ${r.a}</span><span class="pill b ${onQ&&teamOf(n)==='b'?'turn':''}">🟡 זהב: ${r.b}</span></div>`:`<span class="pill">⭐ ${r.cls}</span>`;
+ $('crownMini').innerHTML=crownSVG(r.gems,false)+`<span>${r.gems}/8</span>`;
+ $('counter').textContent=`${n+1} / ${S.length}`;
+ $('dots').innerHTML=S.map((x,i)=>{let c=x.type==='mc'||x.type==='open'?'q':(x.type==='match'||x.type==='grind')?'g':'';if(x.type==='mc'&&answers[i]!==undefined)c=answers[i]===x.a?'ok':'no';if(x.type==='open'&&openDone[i])c='ok';if(x.type==='match'&&matchDone||x.type==='grind'&&grindDone)c='ok';return `<button class="dot ${c} ${i===n?'cur':''}" data-jump="${i}" aria-label="שקופית ${i+1}" title="${i+1}. ${x.t||'פתיחה'}"></button>`}).join('');
+ document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{n=+b.dataset.jump;returnTo=null;sfx.click();render()});
+ $('prev').disabled=n===0;$('next').disabled=n===S.length-1;
+ $('backQ').hidden=returnTo===null||returnTo===n;
+}
+
+/* ---------- interactions ---------- */
+function answer(i,btn){
+ if(answers[n]!==undefined)return;const s=S[n],r=btn.getBoundingClientRect();answers[n]=i;render();
+ if(i===s.a){sfx.correct();confetti(r.left+r.width/2,r.top+r.height/2,100);flyGem(r);setTimeout(sfx.gem,650);mascot(rnd(['כל הכבוד! 💎 אבן חדשה לכתר!','מצוין! הכתר מתמלא ✨','בול! אתם אלופים 🏆','יש! עוד אבן יקרה 💎']),'happy')}
+ else{sfx.wrong();const w=document.querySelector(`[data-i="${i}"]`);if(w)w.classList.add('shake');mascot('לא נורא! התשובה הנכונה מסומנת בירוק 💚','sad')}
+}
+function flyGem(r){const g=document.createElement('div');g.className='flygem';g.textContent='💎';g.style.left=r.left+r.width/2+'px';g.style.top=r.top+r.height/2+'px';document.body.appendChild(g);const t=$('crownMini').getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.left=t.left+t.width/3+'px';g.style.top=t.top+t.height/2+'px';g.style.transform='translate(-50%,-50%) scale(.4)'}));setTimeout(()=>{g.remove();const c=$('crownMini');c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),400)},900)}
+function grindTap(){
+ if(grindLevel>=6)return;grindLevel++;sfx.tap(grindLevel);const box=$('grindbox');box.innerHTML=grindSVG(grindLevel);box.classList.remove('hit');void box.offsetWidth;box.classList.add('hit');$('grindMsg').textContent=grindMsg();
+ if(grindLevel===6){grindDone=true;sfx.win();const r=box.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,90);mascot('התרופה מוכנה! אפילו טיפה אחת יכולה להציל ❤️','happy');chrome()}
+}
+function matchTap(b){
+ const side=b.dataset.side,k=+b.dataset.k;
+ if(!pick||pick.side===side){pick={side,k};sfx.click();render();return}
+ if(pick.k===k){matched.push(k);pick=null;sfx.correct();render();
+   if(matched.length===4){matchDone=true;render();setTimeout(sfx.win,300);confetti();mascot('וואו! חיברתם הכול נכון 🧩🎉 +20','happy')}else mascot('יפה! זוג נכון ✓','happy');return}
+ const p=pick;pick=null;sfx.wrong();render();
+ document.querySelectorAll('.mcard').forEach(x=>{const xs=x.dataset.side,xk=+x.dataset.k;if((xs===side&&xk===k)||(xs===p.side&&xk===p.k))x.classList.add('shake')});
+ mascot('אופס, נסו זוג אחר 🙂','sad');
+}
+function move(d){const o=n;n=Math.max(0,Math.min(S.length-1,n+d));if(n===o)return;if(n===returnTo)returnTo=null;sfx.whoosh();render();if(S[n].type==='end'){setTimeout(()=>{sfx.win();confetti(innerWidth/3,innerHeight/3,140);confetti(innerWidth*2/3,innerHeight/3,140)},300)}}
+
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('backQ').onclick=()=>{n=returnTo;returnTo=null;sfx.whoosh();render()};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()};
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&(e.key==='Enter'))return;if(e.code==='Space'||e.key===' '){e.preventDefault();if(!e.repeat)move(1);return}if(e.key==='ArrowLeft')move(1);if(e.key==='ArrowRight')move(-1)});
+render();
+</script>
+</body>
+</html>
